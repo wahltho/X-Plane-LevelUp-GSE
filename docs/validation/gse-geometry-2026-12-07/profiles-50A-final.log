@@ -1,0 +1,15 @@
+737_60NG.acf known compatible cross-release ACF/mesh accepted PASS
+737_60NG.acf changed-geometry installer rejects without writes; runtime suppresses PASS
+737_60NG.acf changed-obj installer rejects without writes; runtime suppresses PASS
+737_70NG.acf known compatible cross-release ACF/mesh accepted PASS
+737_70NG.acf changed-geometry installer rejects without writes; runtime suppresses PASS
+737_70NG.acf changed-obj installer rejects without writes; runtime suppresses PASS
+737_80NG.acf known compatible cross-release ACF/mesh accepted PASS
+737_80NG.acf changed-geometry installer rejects without writes; runtime suppresses PASS
+737_80NG.acf changed-obj installer rejects without writes; runtime suppresses PASS
+737_90NG.acf known compatible cross-release ACF/mesh accepted PASS
+737_90NG.acf changed-geometry installer rejects without writes; runtime suppresses PASS
+737_90NG.acf changed-obj installer rejects without writes; runtime suppresses PASS
+737_9ENG.acf known compatible cross-release ACF/mesh accepted PASS
+737_9ENG.acf changed-geometry installer rejects without writes; runtime suppresses PASS
+737_9ENG.acf changed-obj installer rejects without writes; runtime suppresses PASS

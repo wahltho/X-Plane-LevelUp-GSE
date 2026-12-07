@@ -66,7 +66,7 @@ class PackageTests(unittest.TestCase):
   self.temp=tempfile.TemporaryDirectory();self.base=Path(self.temp.name).resolve();self.root=self.base/'aircraft';self.root.mkdir();self.pkg=self.base/'package';shutil.copytree(self.package,self.pkg)
   p=json.loads((self.pkg/'profiles.json').read_text());variant=next(iter(p['variants'].values()));variant['door_object']={'path':'objects/test.obj','sha256':installer.sha(b'fixture')}
   p['variants']={'737_60NG.acf':variant};(self.pkg/'profiles.json').write_text(json.dumps(p))
-  lines=[f'P {k} {v}' for k,v in (variant['signature']|variant['object_signature']).items()]
+  lines=[f'P {k} {v}' for k,v in (variant['signature']|variant['object_signature']|{'_obja/count':98,'acf/_cgY':variant['cg'][1]/.3048,'acf/_cgZ':variant['cg'][2]/.3048}).items()]
   variant['acf_sha256']=installer.sha('\n'.join(lines).encode());p['aircraft_profiles']={'737_60NG.acf':[variant]};(self.pkg/'profiles.json').write_text(json.dumps(p));(self.root/'737_60NG.acf').write_text('\n'.join(lines));(self.root/'plugins/xlua/scripts').mkdir(parents=True);(self.root/'objects').mkdir();(self.root/'objects/test.obj').write_bytes(b'fixture')
  def tearDown(self):self.temp.cleanup()
  def run_install(self,command):return installer.run(command,self.root,self.pkg)
@@ -75,6 +75,15 @@ class PackageTests(unittest.TestCase):
   self.run_install('install');self.run_install('verify');self.assertIn('Already',self.run_install('install'))
   self.assertTrue((self.root/installer.MARKER).exists());self.run_install('uninstall')
   for scope in installer.SCOPES:self.assertFalse((self.root/scope).exists())
+ def test_independent_acf_edits_preserved_across_update_verify_restore(self):
+  acf=self.root/'737_60NG.acf'
+  acf.write_bytes(acf.read_bytes()+b'\nI 0 gen_rotary CPDLC PATCH ATC MSG\nP acf/_tailnum CUSTOM\n')
+  before=acf.read_bytes()
+  self.run_install('install');self.run_install('verify');self.run_install('install')
+  self.assertEqual(acf.read_bytes(),before)
+  # Restore must remain available even after a later unsupported geometry edit.
+  acf.write_bytes(before+b'\nP acf/_board_1/0 900\n');changed=acf.read_bytes()
+  self.run_install('uninstall');self.assertEqual(acf.read_bytes(),changed)
  def test_known_native_restored(self):
   m=json.loads((self.pkg/'package-manifest.json').read_text());m['modules'][0]['retiredFiles'].append({'relativePath':'objects/GSE/synthetic.obj','sourceSha256':[installer.sha(b'original')]});(self.pkg/'package-manifest.json').write_text(json.dumps(m))
   p=self.root/'objects/GSE/synthetic.obj';p.parent.mkdir();p.write_bytes(b'original')
@@ -90,6 +99,14 @@ class PackageTests(unittest.TestCase):
  def test_foreign_owner_blocks(self):
   p=self.root/installer.SCRIPT_DIR;p.mkdir();(p/'foreign.lua').write_text('foreign')
   with self.assertRaises(installer.InstallError):self.run_install('install')
+ def test_malformed_critical_duplicates_block_before_writes(self):
+  acf=self.root/'737_60NG.acf';before=acf.read_bytes()
+  for key in ('acf/_cgY','acf/_board_1/0','_obja/count'):
+   for rest in ('','0 extra'):
+    with self.subTest(key=key,rest=rest):
+     acf.write_bytes(before+('\nP '+key+' '+rest+'\n').encode())
+     with self.assertRaises(installer.InstallError):self.run_install('install')
+     self.assertFalse((self.root/installer.STATE).exists())
  def test_geometry_signature_blocks(self):
   (self.root/'737_60NG.acf').write_text('P acf/_board_1/0 900')
   with self.assertRaises(installer.InstallError):self.run_install('install')

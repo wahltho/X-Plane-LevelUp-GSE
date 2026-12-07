@@ -123,29 +123,66 @@ def package(root):
     return m,sha(raw),desired,allowed
 
 def snapshot(root):return {s:scope(root,s) for s in SCOPES}
+def acf_geometry_matches(parsed, candidate):
+    import math
+    values, duplicates = parsed
+    def value(key):
+        return None if key in duplicates else values.get(key)
+    def number(raw):
+        try:
+            n = float(raw)
+            return n if math.isfinite(n) and abs(n) < 1e9 else None
+        except (ValueError, TypeError):
+            return None
+    for key, want in candidate['signature'].items():
+        got = number(value(key))
+        if got is None or abs(got - want) > .001:
+            return False
+    count = number(value('_obja/count'))
+    if count is None or count < 1 or count != int(count):
+        return False
+    signature = candidate.get('object_signature', {})
+    binding = next(((key.rsplit('/', 1)[0], want) for key, want in signature.items()
+                    if key.endswith('/_v10_att_file_stl')), None)
+    if binding is None:
+        return False
+    prefix, filename = binding
+    import re
+    def active_attachment(key):
+        match = re.fullmatch(r'_obja/(\d+)/_v10_att_file_stl', key)
+        return match is not None and int(match[1]) < count
+    matches = [key.rsplit('/', 1)[0] for key, got in values.items()
+               if active_attachment(key) and got == filename and key not in duplicates]
+    if len(matches) != 1 or any(key in duplicates and got == filename and active_attachment(key)
+                                for key, got in values.items()):
+        return False
+    for key, want in signature.items():
+        got = value(matches[0] + key[len(prefix):])
+        if got is None or (number(got) != number(want) if number(want) is not None else got != want):
+            return False
+    return all(number(value(key)) is not None for key in ('acf/_cgY', 'acf/_cgZ'))
+
 def check_aircraft(root,package_root):
     profiles=json.loads(read(package_root,'profiles.json'))
     matched=0
     for name,candidates in profiles['aircraft_profiles'].items():
         b=read(root,name)
         if b is None:continue
-        p=next((candidate for candidate in candidates if candidate['acf_sha256']==sha(b)),None)
-        if p is None:raise InstallError('Unsupported ACF file: '+name+'; no verified release profile')
-        vals={};rawvals={}
+        values,duplicates={},set()
         for line in b.decode(errors='replace').splitlines():
-            t=line.split()
-            if len(t)==3 and t[0]=='P':
-                rawvals[t[1]]=t[2]
-                try:vals[t[1]]=float(t[2])
-                except ValueError:pass
-        import math
-        for key,want in p['signature'].items():
-            got=vals.get(key)
-            if got is None or not math.isfinite(got) or abs(got-want)>.001:raise InstallError('Unsupported ACF geometry: '+name+' '+key)
-        for key,want in p.get('object_signature',{}).items():
-            if rawvals.get(key)!=want:raise InstallError('Unsupported ACF object transform: '+key)
-        obj=p['door_object']
-        if sha(read(root,obj['path']))!=obj['sha256']:raise InstallError('Unsupported door geometry: '+obj['path'])
+            t=line.split(maxsplit=2)
+            if len(t)>=2 and t[0]=='P':
+                if t[1] in values:duplicates.add(t[1])
+                values[t[1]]=t[2].strip() if len(t)==3 else ''
+        object_hashes={}
+        p=None
+        for candidate in candidates:
+            if not acf_geometry_matches((values,duplicates),candidate):continue
+            obj=candidate['door_object']
+            if obj['path'] not in object_hashes:object_hashes[obj['path']]=sha(read(root,obj['path']))
+            if object_hashes[obj['path']]==obj['sha256']:
+                p=candidate;break
+        if p is None:raise InstallError('Unsupported ACF service or door geometry: '+name)
         matched+=1
     if not matched:raise InstallError('No supported LevelUp ACF')
     if not safe(root,'plugins/xlua/scripts').is_dir():raise InstallError('XLua scripts missing')

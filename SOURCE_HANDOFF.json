@@ -2,11 +2,13 @@
   "canonicalLocalSource": "/Users/wahltho/Documents/Projects/Zibo Mod/Documentation/levelup_gse_patch",
   "publicationRepository": "https://github.com/wahltho/X-Plane-LevelUp-GSE",
   "publicationCheckout": "/Users/wahltho/Documents/Projects/X-Plane-LevelUp-GSE-Patch",
-  "status": "release-candidate-validated",
+  "status": "catalog-qualified-unreleased",
   "option": "B",
   "mtkSchema": 4,
   "requiresMtkSourceChange": false,
   "simulatorValidated": false,
-  "packageSha256": "574c342614ba799e2e7a8001c08e43f9b6baa9b2137b6f959251cfc02e48f715",
-  "version": "0.2.2"
+  "packageSha256": "be96985335046bee49abefa4b960fe6f54c52929220c4efb8c8cebbe71560bfc",
+  "version": "0.2.3",
+  "catalogVersion": "2.0.12",
+  "qualificationEvidence": "/Users/wahltho/Documents/Projects/Maintenance Toolkit/docs/validation/gse-0.2.3.md"
 }

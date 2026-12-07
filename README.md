@@ -1,6 +1,6 @@
 # LevelUp GSE — Option B
 
-**Version 0.2.2.** This compatibility update accepts verified original LU GSE files when separately present in the aircraft folder. Normal LU release downloads contain no native GSE files and are unaffected by the earlier hash rejection. Unknown or modified files still block installation.
+**Version 0.2.3.** GSE recognizes the service and door geometry it uses, so compatible CPDLC, other patch and user changes to the ACF no longer disable it. The aircraft files remain untouched. Existing ownership, original backups, update and restore behavior are retained. Unknown or modified managed GSE files still block installation.
 
 Install using the standalone Python
 installer or an MTK schema-4 compatibility package (MTK 0.19.0 or newer).
@@ -41,9 +41,12 @@ the separate Git publication checkout is an export, not a second source tree.
 
 Verified aircraft profiles cover the official S1.50 base package and S1.51C
 update, plus the earlier S1.50A development reference. Each profile binds one
-exact ACF hash to its corresponding fuselage object, attachment properties,
-remeasured door thresholds and CG reference. Unknown or locally edited aircraft
-files are rejected; mixing objects from different releases is not supported.
+service-point geometry to the corresponding hash-verified fuselage object and
+its attachment properties. Unrelated ACF edits (including instruments, other
+patches and user settings) are accepted without rewriting the ACF. The fuselage
+may move to another object index if its unique attachment remains equivalent.
+CG references are read from the current ACF; missing, ambiguous or invalid
+geometry is rejected. Original ACF hashes remain reference provenance only.
 Local Laminar equipment is still hash-checked and a changed model needs review.
 
 Static fuel/deice equipment does not reproduce Zibo hose/spray/drive-up effects.

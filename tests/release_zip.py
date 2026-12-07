@@ -19,16 +19,16 @@ def extract(archive, target):
 with tempfile.TemporaryDirectory(prefix='gse-zip-') as tmp:
     base = Path(tmp).resolve(); latest = base/'latest'
     manifest = extract(a.zip, latest)
-    assert manifest['packageVersion'] == '0.2.2'
+    assert manifest['packageVersion'] == '0.2.3'
     packages = {}
-    for version in ('0.2.0', '0.2.1'):
+    for version in ('0.2.0', '0.2.1', '0.2.2'):
         old = base/('old'+version)
         extract(a.previous_dir/('levelup-gse-'+version+'.zip'), old)
         packages[version] = old
     subprocess.run([str(a.luajit), str(ROOT/'tests/sdk_paths.lua'),
                     str(latest/'modules/gse/plugins/xlua/scripts/LU_737NG.GSE/sdk.lua')], check=True)
     profiles = json.loads((latest/'profiles.json').read_text())
-    for version in ('fresh', '0.2.0', '0.2.1'):
+    for version in ('fresh', '0.2.0', '0.2.1', '0.2.2'):
         aircraft = base/('aircraft-'+version); aircraft.mkdir()
         (aircraft/'plugins/xlua/scripts').mkdir(parents=True)
         for name, profile in profiles['variants'].items():
@@ -39,6 +39,8 @@ with tempfile.TemporaryDirectory(prefix='gse-zip-') as tmp:
         native = aircraft/'objects/GSE/gpu.obj'; native.parent.mkdir(parents=True)
         shutil.copy2(a.native_gpu, native)
         (aircraft/'unrelated-user.txt').write_text('must survive')
+        for name in profiles['variants']:
+            with (aircraft/name).open('ab') as acf: acf.write(b'\n# retained user setting\nI 0 gen_rotary CPDLC PATCH ATC MSG\n')
         before = {str(f.relative_to(aircraft)): sha(f) for f in aircraft.rglob('*') if f.is_file()}
         def run(package, command):
             r = subprocess.run([sys.executable, str(package/'z_Install.py'), command,
@@ -55,6 +57,8 @@ with tempfile.TemporaryDirectory(prefix='gse-zip-') as tmp:
             for name, profile in profiles['variants'].items():
                 shutil.copy2(a.lu_reference/name, aircraft/name)
                 shutil.copy2(a.lu_reference/profile['door_object']['path'], aircraft/profile['door_object']['path'])
+            for name in profiles['variants']:
+                with (aircraft/name).open('ab') as acf: acf.write(b'\n# retained user setting\nI 0 gen_rotary CPDLC PATCH ATC MSG\n')
         run(latest, 'check'); run(latest, 'install'); run(latest, 'verify')
         assert 'Already installed' in run(latest, 'install')
         assert not native.exists()

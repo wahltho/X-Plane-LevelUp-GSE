@@ -1,0 +1,12 @@
+Production catalog correctly blocks unreleased local package: Use the catalog group to install qualified patches. A local manifest is not release provenance.
+Installed runtime 737_60NG: Mocked SDK lifecycle passed: pre-physics phase, persistence, fit latch, service reset, movement/airborne, restart/unload
+Installed runtime 737_60NG: Mocked SDK lifecycle passed: pre-physics phase, persistence, fit latch, service reset, movement/airborne, restart/unload
+Installed runtime 737_60NG: Mocked SDK lifecycle passed: pre-physics phase, persistence, fit latch, service reset, movement/airborne, restart/unload
+MTK previous ZIP upgrade/repeat/payload/restore PASS: /Users/wahltho/dev/mtk-gse-generic-20261207/previous/0.2.0
+Installed runtime 737_60NG: Mocked SDK lifecycle passed: pre-physics phase, persistence, fit latch, service reset, movement/airborne, restart/unload
+MTK previous ZIP upgrade/repeat/payload/restore PASS: /Users/wahltho/dev/mtk-gse-generic-20261207/previous/0.2.1
+Installed runtime 737_60NG: Mocked SDK lifecycle passed: pre-physics phase, persistence, fit latch, service reset, movement/airborne, restart/unload
+MTK previous ZIP upgrade/repeat/payload/restore PASS: /Users/wahltho/dev/mtk-gse-generic-20261207/inputs/levelup-gse-0.2.2
+MTK complete original GSE scope install/repeat/restore and changed-original rejection PASS: /Users/wahltho/dev/LevelUp/737NG-Series/objects/GSE
+MTK other-patch files, ownership, backups and user edits preserved PASS: /Users/wahltho/dev/mtk-gse-generic-20261207/inputs/other-group,/Users/wahltho/dev/mtk-gse-generic-20261207/inputs/cpdlc-levelup
+MTK actual package: schema4 load/install/repeat/foreign-owner blocking/restore passed.

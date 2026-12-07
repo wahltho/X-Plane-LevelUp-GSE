@@ -6,13 +6,19 @@ local original_dofile,original_open=dofile,io.open
 local P=original_dofile(runtime..'/profiles.lua')
 local name=arg[7] or '737_80NG.acf'
 local f=assert(io.open(lu..'/'..name,'rb'));local acf=f:read('*a');f:close()
-local digest=original_dofile(runtime..'/sha256.lua')(acf)
-local v
-for _,candidate in ipairs(P.aircraft_profiles[name]) do if candidate.acf_sha256==digest then v=candidate;break end end
+local G=original_dofile(runtime..'/geometry.lua')
+local hash=original_dofile(runtime..'/sha256.lua')
+local v,cg
+for _,candidate in ipairs(P.aircraft_profiles[name]) do
+ local candidate_cg=G.validate_acf(acf,candidate)
+ local obj=io.open(lu..'/'..candidate.door_object.path,'rb')
+ local digest=obj and hash(obj:read('*a'));if obj then obj:close() end
+ if candidate_cg and digest==candidate.door_object.sha256 then v=candidate;cg=candidate_cg;break end
+end
 local reject=arg[8]=='reject'
-assert(v or reject,'fixture must have an explicit verified profile')
-v=v or P.aircraft_profiles[name][1]
-local state={local_x=0,local_y=2.65-v.doors.L1[2]+v.cg[2],local_z=0,theta=0,phi=0,psi=0,groundspeed=0,onground_any=1,front=0}
+assert(v or reject,'fixture must have verified service and door geometry')
+v=v or P.aircraft_profiles[name][1];cg=cg or v.cg
+local state={local_x=0,local_y=2.65-v.doors.L1[2]+cg[2],local_z=0,theta=0,phi=0,psi=0,groundspeed=0,onground_any=1,front=0}
 local loads,closed,created,destroyed=0,0,0,0
 local phase='idle'
 local function lifecycle_phase()

@@ -1,0 +1,4 @@
+CPDLC 1.3.3 ACF SHA-256 exactly matches customer: aea0864e3524a4caa8af46098006116784e5c7272679bbf6992ea0301ec02fc0
+published-0.2.2: GSE: Unsupported ACF file: 737_60NG.acf; no verified release profile
+fixed-candidate: Package/aircraft/scope checks passed; no files changed.
+ACF remains byte-identical; no patch/state writes.

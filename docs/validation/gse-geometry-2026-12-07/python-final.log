@@ -1,0 +1,32 @@
+/Users/wahltho/dev/mtk-gse-generic-20261207/gse-test-package-zxkk2tnj/levelup-gse-0.2.2.zip
+test_all_reference_profiles_and_independent_changes (test_geometry_contract.GeometryContractTests.test_all_reference_profiles_and_independent_changes) ... ok
+test_changed_target_blocks_uninstall (test_package.PackageTests.test_changed_target_blocks_uninstall) ... ok
+test_cli_uses_the_new_contract_with_native_lock (test_package.PackageTests.test_cli_uses_the_new_contract_with_native_lock) ... ok
+test_committed_install_recovery (test_package.PackageTests.test_committed_install_recovery) ... ok
+test_committed_uninstall_recovery (test_package.PackageTests.test_committed_uninstall_recovery) ... ok
+test_corrupt_payload_blocks (test_package.PackageTests.test_corrupt_payload_blocks) ... ok
+test_failure_rolls_back (test_package.PackageTests.test_failure_rolls_back) ... ok
+test_foreign_owner_blocks (test_package.PackageTests.test_foreign_owner_blocks) ... ok
+test_fresh_repeat_verify_restore (test_package.PackageTests.test_fresh_repeat_verify_restore) ... ok
+test_geometry_signature_blocks (test_package.PackageTests.test_geometry_signature_blocks) ... ok
+test_independent_acf_edits_preserved_across_update_verify_restore (test_package.PackageTests.test_independent_acf_edits_preserved_across_update_verify_restore) ... ok
+test_known_native_restored (test_package.PackageTests.test_known_native_restored) ... ok
+test_malformed_critical_duplicates_block_before_writes (test_package.PackageTests.test_malformed_critical_duplicates_block_before_writes) ... ok
+test_mtk_group_ownership_blocks_before_native_transaction (test_package.PackageTests.test_mtk_group_ownership_blocks_before_native_transaction) ... ok
+test_native_reappearance_preserved (test_package.PackageTests.test_native_reappearance_preserved) ... ok
+test_official_lu_originals_are_accepted (test_package.PackageTests.test_official_lu_originals_are_accepted) ... ok
+test_option_b_package_has_complete_mtk_scope_contract (test_package.PackageTests.test_option_b_package_has_complete_mtk_scope_contract) ... ok
+test_package_no_third_party_assets (test_package.PackageTests.test_package_no_third_party_assets) ... ok
+test_partial_state_or_stale_lock_blocks_before_writes (test_package.PackageTests.test_partial_state_or_stale_lock_blocks_before_writes) ... ok
+test_recovery_rejects_new_scope_file (test_package.PackageTests.test_recovery_rejects_new_scope_file) ... ok
+test_running_simulator_blocks (test_package.PackageTests.test_running_simulator_blocks) ... ok
+test_symlink_blocks (test_package.PackageTests.test_symlink_blocks) ... ok
+test_unknown_blocks_before_writes (test_package.PackageTests.test_unknown_blocks_before_writes) ... ok
+test_unknown_completed_directory_preserved (test_package.PackageTests.test_unknown_completed_directory_preserved) ... ok
+test_update_from_previous_preview_preserves_original_backups (test_package.PackageTests.test_update_from_previous_preview_preserves_original_backups) ... ok
+test_upgrade_allowlist_matches_reviewed_previous_payloads (test_package.PackageTests.test_upgrade_allowlist_matches_reviewed_previous_payloads) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 14.590s
+
+OK

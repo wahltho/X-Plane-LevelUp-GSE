@@ -1,0 +1,6 @@
+SDK object paths PASS: Windows drive/UNC, macOS, Linux; LR and own stairs; invalid paths blocked
+fresh: packaged CLI install/update/repeat, installed XLua lifecycle, hashes and byte-identical restore PASS
+0.2.0: packaged CLI install/update/repeat, installed XLua lifecycle, hashes and byte-identical restore PASS
+0.2.1: packaged CLI install/update/repeat, installed XLua lifecycle, hashes and byte-identical restore PASS
+0.2.2: packaged CLI install/update/repeat, installed XLua lifecycle, hashes and byte-identical restore PASS
+Release ZIP integration PASS: 88931b9f8a540abfec5a718b6d0a286a61f82409b99d918a2033a9fa8dfdd77e

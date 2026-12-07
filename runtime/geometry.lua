@@ -62,21 +62,59 @@ function M.stairs(contact,heading,models,probe)
  end
  return best,best and nil or 'MODEL_FIT'
 end
+-- Parse property lines only; unrelated instruments and user settings are not identity.
+function M.parse_acf(text)
+ local values,duplicates={},{}
+ for line in (text..'\n'):gmatch('([^\n]*)\n') do
+  local key,value=line:match('^%s*P%s+(%S+)%s*(.-)%s*$')
+  if key then
+   if values[key]~=nil then duplicates[key]=true end
+   values[key]=value
+  end
+ end
+ return {values=values,duplicates=duplicates}
+end
+local function number(value)
+ local n=tonumber(value)
+ if n and n==n and math.abs(n)<1e9 then return n end
+end
 function M.validate_acf(text,profile)
- local values={};local strings={}
- for key,value in text:gmatch('P%s+([^%s]+)%s+([^%s]+)') do
-  strings[key]=value
-  local n=tonumber(value)
-  if n and n==n and math.abs(n)<1e9 then values[key]=n end
+ local parsed=type(text)=='table' and text or M.parse_acf(text)
+ local values,duplicates=parsed.values,parsed.duplicates
+ local function get(key)if not duplicates[key] then return values[key] end end
+ for key,want in pairs(profile.signature) do
+  local got=number(get(key))
+  if not got or math.abs(got-want)>0.001 then return nil,key end
  end
- for key,value in pairs(profile.object_signature or {}) do
-  if strings[key]~=value then return nil,key end
+ local count=number(get('_obja/count'))
+ if not count or count<1 or count%1~=0 then return nil,'object count' end
+ -- Bind the verified fuselage by path, not its incidental ACF object index.
+ local expected,actual
+ for key,want in pairs(profile.object_signature or {}) do
+  if key:match('/_v10_att_file_stl$') then
+   expected=key:match('^(.*)/[^/]+$')
+   for path,value in pairs(values) do
+    local index=tonumber(path:match('^_obja/(%d+)/_v10_att_file_stl$'))
+    if index and index<count and value==want then
+     if actual or duplicates[path] then return nil,'ambiguous fuselage attachment' end
+     actual=path:match('^(.*)/[^/]+$')
+    end
+   end
+  end
  end
- for key,value in pairs(profile.signature) do
-  if not values[key] or math.abs(values[key]-value)>0.001 then return nil,key end
+ if not expected or not actual then return nil,'fuselage attachment' end
+ for key,want in pairs(profile.object_signature) do
+  local path=actual..key:sub(#expected+1)
+  local got=get(path)
+  if not got then return nil,path end
+  local n=number(want)
+  if n then
+   if number(got)~=n then return nil,path end
+  elseif got~=want then return nil,path end
  end
- if not values['acf/_cgY'] or not values['acf/_cgZ'] then return nil,'CG reference' end
- return {0,values['acf/_cgY']*.3048,values['acf/_cgZ']*.3048}
+ local y,z=number(get('acf/_cgY')),number(get('acf/_cgZ'))
+ if not y or not z then return nil,'CG reference' end
+ return {0,y*.3048,z*.3048}
 end
 function M.equipment(target,heading,profile,probe,fixed_u)
  local curves=profile.curve

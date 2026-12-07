@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-07",
+  "scope": "Unreleased generic GSE recognition fix; no simulator or release qualification",
+  "source_sha256": {
+    "runtime/geometry.lua": "831b012eea47c6ac8bf4935aacf89a73b40e8be4b22a8073e9fe575fc77d88e0",
+    "runtime/LU_737NG.GSE.lua": "1bc1f4003b5b4b69538713207edb40c78d636dde76a5d587504dcdaf4f866805",
+    "z_Install.py": "27f900adbab472fc37402faeea7453f89a7843200d531bac6663cd624c74fc70",
+    "tests/mtk/Program.cs": "d6263bd21999c5e3da42e3be1469bf96d355fd261ba94798c1e58620e63792c7"
+  },
+  "test_sources_sha256": {
+    "tests/runtime.lua": "eaffe9ff01fa904570867692afa47d2a6dc7b578765007cec92bf11634e07e56",
+    "tests/test_package.py": "8bf60f04547aaa18bbe83e9387e4ec232df1f25fedcbffda4f47ad4f26e88470",
+    "tests/release_zip.py": "ac83a5f63bf2e917a3c4fc58d8d810bca4f594c880ddb89d355ee912b3aeaf9a",
+    "tests/profile_contract.py": "a74a6d2f33360df360613634b07263d06dfb6dccc3128e0038505fe44bc9b6b9",
+    "tests/lifecycle.lua": "4eac7ba45e37a98233f22b6ae3a6176d5287713144272d57f260476bbbbe2274",
+    "tests/test_geometry_contract.py": "364aee629bc8f0906d91c7c28790a7c3531c26ff0a43c44d1da761f2ef646d59",
+    "tests/geometry_contract.lua": "455f6606bcbe9c22e0b41b9b0d33c7680b1c93acd6a0136da7081ebccabd413e",
+    "tests/full_aircraft_install.py": "f408dc3402d43e3581607b3ec8f1f02f2561cbe587e22502a22a02eda4a36658",
+    "tests/sdk_paths.lua": "303cf50d0a809589bf47c5a4cad05b23f9a807b784b9b2b592dc93e2d5058285",
+    "tests/mtk/Smoke.csproj": "7321143770123f718da914764c3673d0c09cb7f2c3b377a554be693c3c41f540",
+    "tests/mtk/Program.cs": "d6263bd21999c5e3da42e3be1469bf96d355fd261ba94798c1e58620e63792c7"
+  },
+  "mtk_head": "89c218b1587c69d40a977e066b00a25aac442924",
+  "gse_export_head": "f26b8b5c3d6437e91f1f0963bd1de8abe6811d47",
+  "zibo_head": "f10abf9e118afa76a08895b00ecf92fc41bc0fdb",
+  "mtk_core_test_dll_sha256": "7e18afee0028e128e9dc8661246a590509a1eab728f423b3fb70cdf80235b31f",
+  "candidate_zip_sha256": "88931b9f8a540abfec5a718b6d0a286a61f82409b99d918a2033a9fa8dfdd77e",
+  "published_gse_0.2.2_zip_sha256": "a93dd02c1d81df77f86c7dafdf330e9f209d4807b1e51aad771e72db5dccc8ae",
+  "customer_acf_sha256": "aea0864e3524a4caa8af46098006116784e5c7272679bbf6992ea0301ec02fc0",
+  "mtk_matrix_exit_codes": {
+    "737_60NG": 0,
+    "737_70NG": 0,
+    "737_80NG": 0,
+    "737_90NG": 0,
+    "737_9ENG": 0
+  },
+  "python_export_tests": 26,
+  "python_canonical_tests": 23,
+  "review": {
+    "agent": "gse_independent_review",
+    "result": "GO; no open P0/P1/P2 in reviewed scope; all final logs and frozen hashes checked"
+  },
+  "log_sha256": {
+    "python-final.log": "5283715388c179c57f85b63d00ce456b4431cfc2eef503ac99b7b58a052b6067",
+    "canonical-python-final.log": "40a5f500c9433413f9040b9e4998248d2ab800f7868e654610a0582d49f41db1",
+    "geometry-final.log": "fc6fb44c5b235f62e08084fcd8d5273cdcc3aba659962ff93291205f149299a2",
+    "numeric-final.log": "18e03283d5adf63c776f0d95355c0da56e9c59b660331690ed053001d3801675",
+    "sdk-final.log": "b46a7e6a2e1b0eef991ca31eeb0b563627e3ccf829ac446ac3710ad0d393bef9",
+    "assets-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "profiles-51-final.log": "b64f5790524ebfec0d30579dd732ddf1dffb61499c50ada4fdbc8317e17b1645",
+    "profiles-50-final.log": "b64f5790524ebfec0d30579dd732ddf1dffb61499c50ada4fdbc8317e17b1645",
+    "profiles-50A-final.log": "b64f5790524ebfec0d30579dd732ddf1dffb61499c50ada4fdbc8317e17b1645",
+    "full-restore-final.log": "2f14926f6488057ead2ff8926d1daeadb41c52b07f5f05aea9723285ebe980a0",
+    "zip-final.log": "a47b47b3f37c371e4f144e01540982254fe347808e8325db27d3741e76606b99",
+    "customer-reproduction-final.log": "d5ff67a87a4f3cfea26b5ffc05d478f79e67326d952fedc9946062af7e2d7dc1",
+    "mtk-build.log": "3dc23403eae560ce5da2cf69f6e2b3211beedaea9fc481a7c43568c255889321",
+    "mtk-737_60NG-final.log": "d4156e3bc28c14149e04b3d66570998612aed2ada58f6046f7125bad92dac20f",
+    "mtk-737_70NG-final.log": "183026e2193b926553123a7fa51e447d4970302abc5fcbbb3425696fbb1f064a",
+    "mtk-737_80NG-final.log": "8d7eab6603f849c2a7af203e287e1d9c96b5da97395bbc99a7b8807f3c67507a",
+    "mtk-737_90NG-final.log": "b1aec9e173b78048d0a0c12dd8d92f45c22be94553c0e03179dfa63298df4ba0",
+    "mtk-737_9ENG-final.log": "44a326789bbb52b2aee1e5bd5f19a4b22da89613e928880472a98f1df0311a03"
+  },
+  "hash_basis": {
+    "source_sha256": "/Users/wahltho/Documents/Projects/X-Plane-LevelUp-GSE-Patch",
+    "test_sources_sha256": "/Users/wahltho/Documents/Projects/X-Plane-LevelUp-GSE-Patch",
+    "canonical_source_sha256": "/Users/wahltho/Documents/Projects/Zibo Mod/Documentation/levelup_gse_patch",
+    "canonical_test_sources_sha256": "/Users/wahltho/Documents/Projects/Zibo Mod/Documentation/levelup_gse_patch"
+  },
+  "canonical_source_sha256": {
+    "runtime/geometry.lua": "831b012eea47c6ac8bf4935aacf89a73b40e8be4b22a8073e9fe575fc77d88e0",
+    "runtime/LU_737NG.GSE.lua": "1bc1f4003b5b4b69538713207edb40c78d636dde76a5d587504dcdaf4f866805",
+    "z_Install.py": "2b3c4d73b0431cec155777d763c6d4d33333d4c64d45f7d0b3d357a29df14d20",
+    "tests/mtk/Program.cs": "d6263bd21999c5e3da42e3be1469bf96d355fd261ba94798c1e58620e63792c7"
+  },
+  "canonical_test_sources_sha256": {
+    "tests/runtime.lua": "eaffe9ff01fa904570867692afa47d2a6dc7b578765007cec92bf11634e07e56",
+    "tests/test_package.py": "3f6b9640e36416d4c7b70de5fd8c9ff5b099f06a7f5cd9e7306fe7d14edbd165",
+    "tests/release_zip.py": "ac83a5f63bf2e917a3c4fc58d8d810bca4f594c880ddb89d355ee912b3aeaf9a",
+    "tests/profile_contract.py": "a74a6d2f33360df360613634b07263d06dfb6dccc3128e0038505fe44bc9b6b9",
+    "tests/lifecycle.lua": "4eac7ba45e37a98233f22b6ae3a6176d5287713144272d57f260476bbbbe2274",
+    "tests/test_geometry_contract.py": "364aee629bc8f0906d91c7c28790a7c3531c26ff0a43c44d1da761f2ef646d59",
+    "tests/geometry_contract.lua": "455f6606bcbe9c22e0b41b9b0d33c7680b1c93acd6a0136da7081ebccabd413e",
+    "tests/full_aircraft_install.py": "f408dc3402d43e3581607b3ec8f1f02f2561cbe587e22502a22a02eda4a36658",
+    "tests/sdk_paths.lua": "303cf50d0a809589bf47c5a4cad05b23f9a807b784b9b2b592dc93e2d5058285",
+    "tests/mtk/Smoke.csproj": "7321143770123f718da914764c3673d0c09cb7f2c3b377a554be693c3c41f540",
+    "tests/mtk/Program.cs": "d6263bd21999c5e3da42e3be1469bf96d355fd261ba94798c1e58620e63792c7"
+  },
+  "cleanup": {
+    "removed_task_directory": "/Users/wahltho/dev/mtk-gse-generic-20261207",
+    "removed_bytes": 590272918,
+    "kept": "Only compact report, source/test hashes and final logs in both GSE copies; original inputs elsewhere retained"
+  }
+}

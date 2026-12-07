@@ -75,14 +75,17 @@ function flight_start()
  local acf=read(folder..name)
  if not acf then log('ACF_MISSING',name);return end
  variant=nil
- local acf_hash=hash(acf)
+ -- Match only the geometry GSE consumes. Never rewrite another patch's ACF.
+ local parsed=G.parse_acf(acf)
  for _,candidate in ipairs(P.aircraft_profiles[name] or {}) do
-  if candidate.acf_sha256==acf_hash then variant=candidate;break end
+  local candidate_cg=G.validate_acf(parsed,candidate)
+  if candidate_cg then
+   local path=folder..candidate.door_object.path
+   if not verified[path] then local bytes=read(path);verified[path]=bytes and hash(bytes) end
+   if verified[path]==candidate.door_object.sha256 then variant=candidate;cg=candidate_cg;break end
+  end
  end
- if not variant then log('ACF_UNSUPPORTED',name..'; unverified aircraft file');return end
- if not check(folder..variant.door_object.path,variant.door_object.sha256) then log('ACF_UNSUPPORTED','door geometry changed');return end
- local reason;cg,reason=G.validate_acf(acf,variant)
- if not cg then log('ACF_UNSUPPORTED',tostring(reason));return end
+ if not variant then log('ACF_UNSUPPORTED',name..'; unverified service or door geometry');return end
  for _,path in ipairs(P.conflicts) do
   if read(folder..path) then log('NATIVE_GSE_CONFLICT',path..'; run installer repair/reinstall');return end
  end
